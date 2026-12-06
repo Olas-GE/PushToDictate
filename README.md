@@ -23,8 +23,8 @@ Unofficial; not affiliated with or endorsed by Anthropic.
 - Free and open source (MIT).
 
 ### Install: 3 steps
-1. **Download** `PushToDictate.zip` from [Releases](https://github.com/Olas-GE/PushToDictate/releases/latest) and extract it to any folder, for example `Documents\PushToDictate`.
-2. **Run `PushToDictate.exe`.** Windows may show **"Windows protected your PC"**: click **More info → Run anyway**. This appears because the program isn't signed with a paid certificate; the full source code is in this repository.
+1. **Download** `PushToDictate.zip` (**not** "Source code") from [Releases](https://github.com/Olas-GE/PushToDictate/releases/latest) and extract it to any folder, for example `Documents\PushToDictate`.
+2. **Run `PushToDictate`** (the file with the blue icon; Windows may hide the `.exe` ending). Windows may show **"Windows protected your PC"**: click **More info → Run anyway**. This appears because the program isn't signed with a paid certificate; the full source code is in this repository.
 3. **In the Setup window** choose your button, tick **Start with Windows** and click **OK**.
 
 Requirements: Windows 10 or 11 and the Claude desktop app with dictation available.
@@ -96,8 +96,8 @@ Uses [UIA-v2](https://github.com/Descolada/UIA-v2) by Descolada (MIT).
 - უფასოა, კოდი ღიაა (MIT).
 
 ### დაყენება სამ ნაბიჯად
-1. **ჩამოტვირთეთ** `PushToDictate.zip` გვერდიდან [Releases](https://github.com/Olas-GE/PushToDictate/releases/latest) და გახსენით ნებისმიერ საქაღალდეში, მაგალითად `Documents\PushToDictate`.
-2. **გაუშვით `PushToDictate.exe`.** შეიძლება გამოჩნდეს Windows-ის გაფრთხილება **„Windows protected your PC“**. დააჭირეთ **More info → Run anyway**. გაფრთხილება ჩნდება, ვინაიდან პროგრამა ფასიანი ციფრული სერტიფიკატით არ არის ხელმოწერილი. სრული კოდი ამ რეპოზიტორიაშია.
+1. **ჩამოტვირთეთ** `PushToDictate.zip` (**არა** „Source code“) გვერდიდან [Releases](https://github.com/Olas-GE/PushToDictate/releases/latest) და გახსენით ნებისმიერ საქაღალდეში, მაგალითად `Documents\PushToDictate`.
+2. **გაუშვით `PushToDictate`** (ფაილი ლურჯი ხატულით; Windows-ში `.exe` შეიძლება არ ჩანდეს). შეიძლება გამოჩნდეს Windows-ის გაფრთხილება **„Windows protected your PC“**. დააჭირეთ **More info → Run anyway**. გაფრთხილება ჩნდება, ვინაიდან პროგრამა ფასიანი ციფრული სერტიფიკატით არ არის ხელმოწერილი. სრული კოდი ამ რეპოზიტორიაშია.
 3. **Setup ფანჯარაში** აირჩიეთ ღილაკი, მონიშნეთ **Start with Windows** და დააჭირეთ **OK**.
 
 მოთხოვნები: Windows 10 ან 11 და Claude-ის desktop აპი, რომელშიც კარნახი ხელმისაწვდომია.
@@ -168,8 +168,8 @@ MIT © 2026 Teimuraz Japaridze (Olas GEO). შეგიძლიათ თავ
 - Бесплатно, открытый код (MIT).
 
 ### Установка в три шага
-1. **Скачайте** `PushToDictate.zip` на странице [Releases](https://github.com/Olas-GE/PushToDictate/releases/latest) и распакуйте в любую папку, например `Documents\PushToDictate`.
-2. **Запустите `PushToDictate.exe`.** Windows может показать **«Windows protected your PC»** («Система Windows защитила ваш компьютер»): нажмите **More info → Run anyway** («Подробнее → Выполнить в любом случае»). Предупреждение появляется потому, что программа не подписана платным сертификатом; весь исходный код находится в этом репозитории.
+1. **Скачайте** `PushToDictate.zip` (**не** «Source code») на странице [Releases](https://github.com/Olas-GE/PushToDictate/releases/latest) и распакуйте в любую папку, например `Documents\PushToDictate`.
+2. **Запустите `PushToDictate`** (файл с синим значком; Windows может скрывать окончание `.exe`). Windows может показать **«Windows protected your PC»** («Система Windows защитила ваш компьютер»): нажмите **More info → Run anyway** («Подробнее → Выполнить в любом случае»). Предупреждение появляется потому, что программа не подписана платным сертификатом; весь исходный код находится в этом репозитории.
 3. **В окне Setup** выберите кнопку, отметьте **Start with Windows** и нажмите **OK**.
 
 Требования: Windows 10 или 11 и приложение Claude для компьютера с доступной диктовкой.
