@@ -46,7 +46,7 @@
 ;  Library: UIA-v2 by Descolada (MIT), UIA.ahk in the same folder.
 ; =============================================================================
 
-global VERSION := "1.2.0"
+global VERSION := "1.2.1"
 global APP     := "PushToDictate"
 global REPO    := "https://github.com/Olas-GE/PushToDictate"
 
@@ -790,9 +790,16 @@ PaneSpan(x, hwnd, &lo, &hi) {
 ; bottom, with a second Group (the chat itself) starting just under the title.
 ; Frame top = top of that second Group; frame bottom = bottom of the first.
 ; If nothing fits, top/bottom keep the values passed in (the window's).
-FrameYSpan(hwnd, lo, hi, &top, &bot) {
+FrameYSpan(hwnd, &lo, &hi, &top, &bot) {
     tops := Map(), maxB := 0
-    WinGetPos(, &wy, , &wh, "ahk_id " hwnd)
+    WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " hwnd)
+    ; A side that is a divider is matched by the Group's edge on that side only:
+    ; the window edge on the other side is NOT the pane's edge (1.2.1: with a thread
+    ; panel open the pane ends ~80 px before the window edge, because of the right
+    ; toolbar, so the old "both edges must match" test found nothing and the frame
+    ; covered the whole window). Neither side a divider: both edges, as before.
+    leftDiv := (lo > wx + Px(20)), rightDiv := (hi < wx + ww - Px(20))
+    newLo := 1e9, newHi := -1e9
     for root in AllRoots(hwnd) {
         try els := root.FindElements({Type: "Group"})
         catch
@@ -803,13 +810,29 @@ FrameYSpan(hwnd, lo, hi, &top, &bot) {
                 ; only Groups that span the whole pane width and start inside the
                 ; window (the scrolling chat feed is a huge Group that starts far
                 ; above it, and the messages' own groups are a bit narrower)
-                if (loc.h < Px(300) || loc.y < wy || Abs(loc.x - lo) > Px(16) || Abs(loc.x + loc.w - hi) > Px(16))
+                if (loc.h < Px(300) || loc.y < wy)
+                    continue
+                gl := loc.x, gr := loc.x + loc.w
+                if (leftDiv && !rightDiv) {
+                    if (Abs(gl - lo) > Px(16) || gr > hi + Px(16))
+                        continue
+                } else if (rightDiv && !leftDiv) {
+                    if (Abs(gr - hi) > Px(16) || gl < lo - Px(16))
+                        continue
+                } else if (Abs(gl - lo) > Px(16) || Abs(gr - hi) > Px(16))
                     continue
                 tops[loc.y] := 1
                 if (loc.y + loc.h > maxB)
                     maxB := loc.y + loc.h
+                newLo := Min(newLo, gl), newHi := Max(newHi, gr)
             }
         }
+    }
+    if (newHi > newLo) {
+        if (leftDiv && !rightDiv)
+            hi := Min(hi, newHi)
+        else if (rightDiv && !leftDiv)
+            lo := Max(lo, newLo)
     }
     first := 1e9
     for y, v in tops
@@ -821,6 +844,8 @@ FrameYSpan(hwnd, lo, hi, &top, &bot) {
             second := y
     if (second < 1e9)
         top := second
+    else if (first < 1e9 && first > wy + Px(60))
+        top := first                         ; only one Group (seen with a thread panel): it starts under the title bar
     if (maxB > 0)
         bot := Min(maxB, wy + wh)            ; a pane's Group can reach below a small window
 }
@@ -839,11 +864,11 @@ ShowFrame(hwnd, x) {
         static cache := Map()
         ck := lo "|" hi "|" wy "|" wh
         if cache.Has(ck) {                   ; same pane geometry as before: no scan needed
-            top := cache[ck][1], bot := cache[ck][2]
+            top := cache[ck][1], bot := cache[ck][2], lo := cache[ck][3], hi := cache[ck][4]
         } else {
-            FrameYSpan(hwnd, lo, hi, &top, &bot)
+            FrameYSpan(hwnd, &lo, &hi, &top, &bot)
             if (top > wy)
-                cache[ck] := [top, bot]
+                cache[ck] := [top, bot, lo, hi]
         }
         ; A maximized window reaches ~12 px past the screen edge, which would draw
         ; the right/bottom bar on the neighbouring monitor: clamp to the monitor
@@ -856,6 +881,8 @@ ShowFrame(hwnd, x) {
                 break
             }
         }
+        global paneInfo
+        paneInfo .= " | frame x" lo "-" hi " y" top "-" bot " (window y" wy "-" (wy + wh) ")"
         th := Max(2, Round(Px(1.5)))
         rects := [[lo, top, hi - lo, th], [lo, bot - th, hi - lo, th], [lo, top, th, bot - top], [hi - th, top, th, bot - top]]
         for rc in rects {

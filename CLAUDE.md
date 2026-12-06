@@ -140,6 +140,12 @@ Every step is verified before the next one; a click alone proves nothing.
   (`RelClick`, no Enter fallback). The 1.5 s `WaitStop` in hold mode runs only
   after a TAP (it cost 1.5 s per release for nothing). Measured before: busy
   window 1.5-2.6 s after each release.
+- **Frame must match the pane, not the window (1.2.1)**: with a thread panel open,
+  the pane ends ~80 px before the window's right edge (toolbar), so `FrameYSpan`'s old
+  "both pane edges must match a Group" test found nothing and the red frame covered
+  the whole window. Now a side that is a divider is matched by the Group's edge on that
+  side only, and `lo`/`hi` are narrowed to the matched Groups. Found by a UIA probe
+  dumping Groups (>250 px high), Edits and Thumbs of the live window.
 - **Hold mode also by neighbour (`HasHoldSibling`)**: right after Windows
   starts, the project/split mic can be named `Dictate` although it records
   only while held. A `Dictation settings` button next to the mic means hold
