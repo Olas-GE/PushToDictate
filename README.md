@@ -1,4 +1,6 @@
-﻿<p align="center"><b>PushToDictate</b> · push-to-talk for Claude · by Olas GEO · <a href="https://github.com/Olas-GE/PushToDictate/releases/latest"><b>Download</b></a></p>
+<p align="center"><img src="docs/banner.png" alt="PushToDictate: hold the side mouse button, speak, release; the text is sent to Claude" width="100%"></p>
+
+<p align="center"><b>PushToDictate</b> · push-to-talk for Claude · by Olas GEO · <a href="https://github.com/Olas-GE/PushToDictate/releases/latest"><b>Download</b></a></p>
 
 **Push-to-talk for Claude.** Hold a button, speak, release: your words are sent to Claude.
 **Push-to-talk Claude-სთვის**, ანუ ლაპარაკი ღილაკზე დაჭერით, როგორც რაციაში. დააჭირეთ ღილაკს, ილაპარაკეთ, აუშვით და ტექსტი Claude-ს გაეგზავნება.
