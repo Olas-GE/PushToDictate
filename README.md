@@ -74,6 +74,12 @@ Tray icon → **Settings** opens the `PushToDictate.ini` file. After changing it
 ### Privacy
 PushToDictate doesn't connect to the internet and collects nothing. It only clicks Claude's own buttons. To know when the transcription is finished it checks how long the text in the message box is; the log keeps only timings, text lengths and the names of the chat's buttons, never your text.
 
+### Uninstall
+There is nothing to uninstall: PushToDictate is not installed, it is just a folder. It changes nothing else on your PC (no registry entries, no services, no hidden files). To remove it completely:
+1. Tray icon → turn **Start with Windows** off (this removes the one startup shortcut).
+2. Tray icon → **Exit**.
+3. Delete the folder you extracted. Your settings and log are in that folder, so they go with it.
+
 ### Running from source
 Install [AutoHotkey v2](https://www.autohotkey.com/), keep `PushToDictate.ahk` and `UIA.ahk` in one folder and run `PushToDictate.ahk`. For changes with Claude, see [CLAUDE.md](CLAUDE.md).
 
@@ -146,6 +152,12 @@ Uses [UIA-v2](https://github.com/Descolada/UIA-v2) by Descolada (MIT).
 ### კონფიდენციალურობა
 PushToDictate ინტერნეტს არ უკავშირდება და არანაირ მონაცემს არ აგროვებს. პროგრამა მხოლოდ Claude-ის საკუთარ ღილაკებს აჭერს. ტექსტის ამოცნობის დასრულება რომ განსაზღვროს, ამოწმებს ველში ტექსტის სიგრძეს. ლოგში ინახება მხოლოდ დრო, ტექსტის სიგრძე და ჩატის ღილაკების სახელები. თქვენი ტექსტი ლოგში არ ინახება.
 
+### წაშლა
+წასაშლელი არაფერია: PushToDictate არ ინსტალირდება, ეს უბრალოდ საქაღალდეა. ის კომპიუტერში სხვა არაფერს ცვლის (რეესტრში ჩანაწერები, სერვისები და დამალული ფაილები არ ჩნდება). სრულად მოსაშორებლად:
+1. ხატულა → გამორთეთ **Start with Windows** (ეს მოხსნის გაშვების ერთადერთ ხაზს).
+2. ხატულა → **Exit**.
+3. წაშალეთ საქაღალდე, სადაც ამოარქივეთ. პარამეტრები და ლოგი იქვეა, ამიტომ ისინიც მასთან ერთად წაიშლება.
+
 ### გაშვება კოდიდან
 დააყენეთ [AutoHotkey v2](https://www.autohotkey.com/), `PushToDictate.ahk` და `UIA.ahk` ერთ საქაღალდეში მოათავსეთ და გაუშვით `PushToDictate.ahk`. Claude-ით ცვლილებების შესატანად იხილეთ [CLAUDE.md](CLAUDE.md).
 
@@ -217,6 +229,12 @@ MIT © 2026 Teimuraz Japaridze (Olas GEO). შეგიძლიათ თავ
 
 ### Конфиденциальность
 PushToDictate не подключается к интернету и ничего не собирает. Программа лишь нажимает собственные кнопки Claude. Чтобы понять, что распознавание закончено, она проверяет длину текста в поле ввода; в журнале сохраняются только время, длина текста и названия кнопок чата, но не сам текст.
+
+### Удаление
+Удалять нечего: PushToDictate не устанавливается, это просто папка. Больше ничего на компьютере она не меняет (нет записей в реестре, служб и скрытых файлов). Чтобы убрать полностью:
+1. Значок → выключите **Start with Windows** (это уберёт единственный ярлык автозапуска).
+2. Значок → **Exit**.
+3. Удалите папку, в которую распаковали. Настройки и журнал лежат в ней и удалятся вместе с ней.
 
 ### Запуск из исходного кода
 Установите [AutoHotkey v2](https://www.autohotkey.com/), положите `PushToDictate.ahk` и `UIA.ahk` в одну папку и запустите `PushToDictate.ahk`. Для изменений с помощью Claude см. [CLAUDE.md](CLAUDE.md).
