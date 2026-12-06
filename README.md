@@ -29,6 +29,24 @@ Unofficial; not affiliated with or endorsed by Anthropic.
 
 Requirements: Windows 10 or 11 and the Claude desktop app with dictation available.
 
+**The same with pictures**
+
+1. On the GitHub page open **Releases** (right side), then download **PushToDictate.zip** (not "Source code") and extract it.
+<img src="docs/step1-open-releases.png" width="560">
+
+2. Windows may show a blue window. Click **More info**.
+<img src="docs/step2-more-info.png" width="360">
+
+3. Then click **Run anyway**.
+<img src="docs/step3-run-anyway.png" width="360">
+
+4. In the Setup window choose your button, keep **Start with Windows** ticked and click **OK**.
+<img src="docs/step4-setup.png" width="460">
+
+5. The program is running when its blue icon is next to the clock (click the **^** arrow if it's hidden).
+<img src="docs/step5-tray.png" width="240">
+
+
 ### Everyday use
 1. Point the mouse at the chat you want.
 2. **Hold** your button and speak.
@@ -108,6 +126,24 @@ Uses [UIA-v2](https://github.com/Descolada/UIA-v2) by Descolada (MIT).
 
 მოთხოვნები: Windows 10 ან 11 და Claude-ის desktop აპი, რომელშიც კარნახი ხელმისაწვდომია.
 
+**იგივე სურათებით**
+
+1. GitHub-ის გვერდზე გახსენით **Releases** (მარჯვნივ), ჩამოტვირთეთ **PushToDictate.zip** (არა „Source code“) და ამოარქივეთ.
+<img src="docs/step1-open-releases.png" width="560">
+
+2. Windows-მა შეიძლება ლურჯი ფანჯარა აჩვენოს. დააჭირეთ **More info**-ს.
+<img src="docs/step2-more-info.png" width="360">
+
+3. მერე დააჭირეთ **Run anyway**-ს.
+<img src="docs/step3-run-anyway.png" width="360">
+
+4. Setup ფანჯარაში აირჩიეთ თქვენი ღილაკი, დატოვეთ **Start with Windows** მონიშნული და დააჭირეთ **OK**-ს.
+<img src="docs/step4-setup.png" width="460">
+
+5. პროგრამა მუშაობს, როცა მისი ლურჯი ხატულა საათთან ჩანს (თუ არ ჩანს, დააჭირეთ ისარს **^**).
+<img src="docs/step5-tray.png" width="240">
+
+
 ### ყოველდღიური გამოყენება
 1. მაუსი მიიტანეთ იმ ჩატზე, რომელშიც წერა გსურთ.
 2. **დააჭირეთ** ღილაკს, არ აუშვათ და ილაპარაკეთ.
@@ -185,6 +221,24 @@ MIT © 2026 Teimuraz Japaridze (Olas GEO). შეგიძლიათ თავ
 3. **В окне Setup** выберите кнопку, отметьте **Start with Windows** и нажмите **OK**.
 
 Требования: Windows 10 или 11 и приложение Claude для компьютера с доступной диктовкой.
+
+**То же с картинками**
+
+1. На странице GitHub откройте **Releases** (справа), скачайте **PushToDictate.zip** (не «Source code») и распакуйте.
+<img src="docs/step1-open-releases.png" width="560">
+
+2. Windows может показать синее окно. Нажмите **More info**.
+<img src="docs/step2-more-info.png" width="360">
+
+3. Затем нажмите **Run anyway**.
+<img src="docs/step3-run-anyway.png" width="360">
+
+4. В окне Setup выберите свою кнопку, оставьте галочку **Start with Windows** и нажмите **OK**.
+<img src="docs/step4-setup.png" width="460">
+
+5. Программа работает, когда её синий значок виден возле часов (если не видно, нажмите стрелку **^**).
+<img src="docs/step5-tray.png" width="240">
+
 
 ### Как пользоваться
 1. Наведите мышь на нужный чат.
