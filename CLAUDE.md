@@ -1,4 +1,4 @@
-﻿# CLAUDE.md: notes for working on PushToDictate with Claude
+# CLAUDE.md: notes for working on PushToDictate with Claude
 
 PushToDictate is a single AutoHotkey v2 script (`PushToDictate.ahk`) that turns
 a held button into push-to-talk for the **Claude desktop app on Windows**. It
@@ -128,7 +128,7 @@ Every step is verified before the next one; a click alone proves nothing.
   scan) and `OnPress` removes it if nothing started. Hold-mode mics use a fast
   path (`FastMic`/`CacheMic`): the mic and divider UIA elements remembered per
   pane are asked directly; any exception or mismatch falls back to the full scan.
-  Frame top/bottom per pane geometry are cached. `startText`, `RightLimit` and
+  The frame's height is no longer scanned or cached (1.2.2). `startText`, `RightLimit` and
   the frame scan happen after the mouse is down, not before.
 - **A new press never waits for the previous send (1.1.6)**: `FinishRelease`
   copies the dictation's state into `r*` globals (`rPt`, `rHwnd`, `rStart`,
@@ -140,12 +140,7 @@ Every step is verified before the next one; a click alone proves nothing.
   (`RelClick`, no Enter fallback). The 1.5 s `WaitStop` in hold mode runs only
   after a TAP (it cost 1.5 s per release for nothing). Measured before: busy
   window 1.5-2.6 s after each release.
-- **Frame must match the pane, not the window (1.2.1)**: with a thread panel open,
-  the pane ends ~80 px before the window's right edge (toolbar), so `FrameYSpan`'s old
-  "both pane edges must match a Group" test found nothing and the red frame covered
-  the whole window. Now a side that is a divider is matched by the Group's edge on that
-  side only, and `lo`/`hi` are narrowed to the matched Groups. Found by a UIA probe
-  dumping Groups (>250 px high), Edits and Thumbs of the live window.
+- **Frame = the pane you speak into, full window height (1.2.2)**: the frame's width comes from the divider (`PaneSpan`), its height is always the full window height (no `FrameYSpan` scan). The earlier scan gave a whole-window frame in one chat and a small frame in another, so it was dropped. `FrameYSpan` is kept in the file but no longer called.
 - **Hold mode also by neighbour (`HasHoldSibling`)**: right after Windows
   starts, the project/split mic can be named `Dictate` although it records
   only while held. A `Dictation settings` button next to the mic means hold
