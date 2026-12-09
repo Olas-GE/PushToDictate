@@ -3,12 +3,12 @@
 ;@Ahk2Exe-SetMainIcon PushToDictate.ico
 ;@Ahk2Exe-SetName PushToDictate
 ;@Ahk2Exe-SetDescription PushToDictate - push-to-talk for the Claude desktop app
-;@Ahk2Exe-SetVersion 1.1.5
+;@Ahk2Exe-SetVersion 1.2.2
 ;@Ahk2Exe-SetCopyright (c) 2026 Teimuraz Japaridze (Olas GEO)
 ;@Ahk2Exe-SetCompanyName Olas GEO
 #Include %A_ScriptDir%\UIA.ahk
 ; =============================================================================
-;  PushToDictate v1.2.0 - push-to-talk dictation for the Claude desktop app
+;  PushToDictate v1.2.2 - push-to-talk dictation for the Claude desktop app
 ;  (unofficial; not affiliated with or endorsed by Anthropic)
 ;  by Teimuraz Japaridze (Olas GEO)  -  https://github.com/Olas-GE/PushToDictate  -  MIT
 ; =============================================================================
@@ -46,7 +46,7 @@
 ;  Library: UIA-v2 by Descolada (MIT), UIA.ahk in the same folder.
 ; =============================================================================
 
-global VERSION := "1.2.1"
+global VERSION := "1.2.2"
 global APP     := "PushToDictate"
 global REPO    := "https://github.com/Olas-GE/PushToDictate"
 
@@ -861,15 +861,9 @@ ShowFrame(hwnd, x) {
         PaneSpan(x, hwnd, &lo, &hi)
         WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " hwnd)
         top := wy, bot := wy + wh
-        static cache := Map()
-        ck := lo "|" hi "|" wy "|" wh
-        if cache.Has(ck) {                   ; same pane geometry as before: no scan needed
-            top := cache[ck][1], bot := cache[ck][2], lo := cache[ck][3], hi := cache[ck][4]
-        } else {
-            FrameYSpan(hwnd, &lo, &hi, &top, &bot)
-            if (top > wy)
-                cache[ck] := [top, bot, lo, hi]
-        }
+        ; Always the full height of the window (or of the pane's width when split):
+        ; the same frame in every layout, whichever chat is open. The chat-group scan
+        ; (FrameYSpan) gave different heights from one chat to the next, so it is no longer used.
         ; A maximized window reaches ~12 px past the screen edge, which would draw
         ; the right/bottom bar on the neighbouring monitor: clamp to the monitor
         ; that holds the pane's centre.
